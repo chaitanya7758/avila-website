@@ -12,9 +12,9 @@ const instrument = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", 
 const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 
 export const metadata: Metadata = {
-  title: "Avila Tours & Travels | Holidays, corporate travel and visas from Hyderabad",
+  title: "Avila Tours & Travels | Holidays, corporate travel and visas",
   description:
-    "IATA-accredited travel company in Hyderabad. Tailor-made holidays, corporate travel management and an in-house visa desk, with a real person on call 24/7.",
+    "IATA-accredited travel company. Tailor-made holidays, corporate travel management and an in-house visa desk, with a real person on call 24/7.",
   robots: allowIndexing ? undefined : { index: false, follow: false },
 };
 

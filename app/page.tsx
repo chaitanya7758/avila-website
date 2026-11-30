@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Departures from "@/components/Departures";
-import { clients, contact, enquiryOptions, trips } from "@/lib/site";
+import { clients, contact, crew, enquiryOptions, founder, holidayPerks, services, stats, testimonials, trips } from "@/lib/site";
 
 const BOARD = { time: 5, dest: 12, gate: 3, st: 10, big: 10, rows: 5 };
 const tiles = (n: number) => Array.from({ length: n }, (_, i) => <span className="t" key={i} />);
@@ -17,7 +17,7 @@ export default function Home() {
           <path id="flown" fill="none" stroke="var(--red)" strokeWidth="3" strokeLinecap="round" />
           <circle id="origin" r="7" fill="var(--ink)" stroke="#fff" strokeWidth="3" />
         </svg>
-        <span id="tag">HYD</span>
+        <span id="tag">YOU</span>
         <span id="plane">✈&#xFE0E;</span>
       </div>
 
@@ -27,10 +27,11 @@ export default function Home() {
           <div className="links">
             <a href="#journeys">Holidays</a>
             <a href="#services">Corporate travel</a>
-            <a href="#how">Visa desk</a>
+            <a href="#manifest">Services</a>
+            <a href="#crew">About us</a>
             <a href="#final">Contact</a>
           </div>
-          <span className="clock">Hyderabad <b id="clock">--:--</b> IST</span>
+          <span className="clock">India <b id="clock">--:--</b> IST</span>
           <a className="btn solid" href="#final">Plan my trip</a>
         </div>
       </nav>
@@ -41,7 +42,7 @@ export default function Home() {
           <span className="pl two">✈&#xFE0E;</span>
         </div>
         <div className="wrap">
-          <div className="now"><i></i>Now boarding from Hyderabad</div>
+          <div className="now"><i></i>Now boarding, from anywhere in India</div>
           <div className="big" id="big" role="img" aria-label="Now boarding: Avila destinations">{tiles(BOARD.big)}</div>
           <div className="board">
             <div className="bhead" aria-hidden="true">
@@ -80,13 +81,18 @@ export default function Home() {
               <p>Every journey is a starting point. Change the dates, hotels or pace and we reshape it in 24 hours.</p>
             </div>
             <div className="ctrl">
+              <div className="chips" role="group" aria-label="Filter journeys">
+                <button type="button" className="chip on" data-region="All" aria-pressed="true">All</button>
+                <button type="button" className="chip" data-region="International" aria-pressed="false">International</button>
+                <button type="button" className="chip" data-region="Domestic" aria-pressed="false">India</button>
+              </div>
               <button id="prev" aria-label="Previous journey">←</button>
               <button id="next" aria-label="Next journey">→</button>
             </div>
           </div>
           <div className="rail" id="rail" tabIndex={0} aria-label="Journeys">
             {trips.map((p) => (
-              <a className="pass" href="#final" data-opt={p.option} key={p.name}>
+              <a className="pass" href="#final" data-opt={p.option} data-region={p.region} key={p.name}>
                 <div className="main">
                   <div className="route"><span className="code">{p.from}</span><i></i><span className="code">{p.to}</span></div>
                   <div className="cities"><span>{p.fromCity}</span><span>{p.toCity}</span></div>
@@ -105,20 +111,31 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <p className="note">Sample layout: prices and durations for destinations other than Europe come from Avila&apos;s package sheet.</p>
+          <p className="note">Not seeing your perfect trip? Every journey is tailor-made, so tell us where and we&apos;ll plan it.</p>
         </div>
       </section>
 
       <section className="band proof" id="proof">
         <div className="wrap">
           <h2 className="rv">Stamped, <em>certified,</em> on call.</h2>
+          <div className="stats">
+            {stats.map((st) => (
+              <div className="stat" key={st.label}>
+                <div className="flip" data-value={st.value} aria-hidden="true">
+                  {[...st.value].map((ch, i) => <span className="t" key={i}>{ch}</span>)}
+                </div>
+                <p><span className="sr">{st.value} </span>{st.label}</p>
+              </div>
+            ))}
+          </div>
           <div className="stamps">
             <div className="stamp" style={v({ "--c": "var(--red)", "--r": "-6deg" })}><b>IATA</b><small>Accredited agency</small></div>
             <div className="stamp round" style={v({ "--c": "var(--ink)", "--r": "8deg" })}><b>Visa</b><small>In-house desk</small></div>
             <div className="stamp" style={v({ "--c": "var(--red)", "--r": "-3deg" })}><b>24 / 7</b><small>Traveller hotline</small></div>
             <div className="stamp round" style={v({ "--c": "var(--ink)", "--r": "5deg" })}><b>1:1</b><small>Your own travel manager</small></div>
           </div>
-          <div className="marquee" aria-label={`Clients include ${clients.slice(0, -1).join(", ")}`}>
+          <p className="trusted">Trusted by teams at</p>
+          <div className="marquee" aria-label={`Clients include ${clients.join(", ")}`}>
             <div className="track" aria-hidden="true">
               {[...clients, ...clients].map((c, i) => <span key={i}>{c}</span>)}
             </div>
@@ -146,12 +163,62 @@ export default function Home() {
               <h3>Holidays shaped around you, not a brochure.</h3>
               <ul>
                 <li>A day-by-day plan within 24 hours</li>
-                <li>Hand-picked stays and local experiences</li>
-                <li>Visa paperwork done for you</li>
-                <li>Someone to call while you&apos;re away</li>
+                {holidayPerks.map((h) => <li key={h}>{h}</li>)}
               </ul>
               <a className="btn" href="#journeys">See journeys</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band manifest" id="manifest">
+        <div className="wrap">
+          <h2 className="rv">Everything on <em>the manifest.</em></h2>
+          <p className="lede">End-to-end travel, from the first visa form to the last airport pickup. One team, one number to call.</p>
+          <ul className="tags">
+            {services.map((sv, i) => (
+              <li className="tag" key={sv} style={v({ "--i": String(i) })}>
+                <span className="tag-no d">{String(i + 1).padStart(2, "0")}</span>{sv}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="band stories" id="stories">
+        <div className="wrap">
+          <h2 className="rv">Postcards from <em>our travellers.</em></h2>
+          <div className="cards">
+            {testimonials.map((t, i) => (
+              <figure className="card" key={t.name} style={v({ "--r": ["-3deg", "2deg", "-1.5deg"][i % 3] })}>
+                <span className="post d" aria-hidden="true">AVILA<br />AIR MAIL</span>
+                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption><b>{t.name}</b><span>{t.trip}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band crew" id="crew">
+        <div className="wrap crew-grid">
+          <div className="captain rv">
+            <span className="lab d">Captain</span>
+            <div className="mono d" aria-hidden="true">LA</div>
+            <h2>{founder.name}</h2>
+            <p className="role">{founder.role}</p>
+            <p>{founder.bio}</p>
+            <div className="years"><b className="d">{founder.years}+</b><span>years<br />in travel</span></div>
+          </div>
+          <div>
+            <h2 className="rv">The crew behind <em>your journey.</em></h2>
+            <table className="roster">
+              <caption className="sr">Avila team</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">Role</th></tr></thead>
+              <tbody>
+                {crew.map((c) => <tr key={c.name}><td>{c.name}</td><td>{c.role}</td></tr>)}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -200,7 +267,7 @@ export default function Home() {
 
       <footer>
         <div className="wrap">
-          <span><b className="d" style={{ fontSize: 28, color: "var(--ink)" }}>avila<span style={{ color: "var(--red)" }}>.</span></b><br />{contact.company}, {contact.city}</span>
+          <span><b className="d" style={{ fontSize: 28, color: "var(--ink)" }}>avila<span style={{ color: "var(--red)" }}>.</span></b><br />{contact.company}<br />Serving travellers across India and abroad</span>
           <span>IATA-accredited · Corporate and leisure travel</span>
           <span>Instagram · LinkedIn · Privacy · Terms</span>
         </div>

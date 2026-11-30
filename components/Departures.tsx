@@ -105,12 +105,33 @@ export default function Departures() {
       if (k === "ArrowLeft") { e.preventDefault(); move(-1); }
     });
 
+    // --- Journey filter (All / International / India)
+    const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
+    chips.forEach((chip) => on(chip, "click", () => {
+      const region = chip.dataset.region;
+      chips.forEach((c) => { const onNow = c === chip; c.classList.toggle("on", onNow); c.setAttribute("aria-pressed", String(onNow)); });
+      rail.querySelectorAll<HTMLElement>(".pass").forEach((p) => p.classList.toggle("gone", region !== "All" && p.dataset.region !== region));
+      rail.scrollTo({ left: 0, behavior: reduce ? "auto" : "smooth" });
+    }));
+
+    // --- Stats flip to their numbers when they come into view
+    const statIO = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target as HTMLElement;
+      statIO.unobserve(el);
+      if (reduce) return;
+      [...el.children].forEach((t) => { (t as HTMLElement).dataset.c = ""; });
+      flipTo(el, el.dataset.value || "");
+    }), { threshold: 0.6 });
+    document.querySelectorAll(".stat .flip").forEach((el) => statIO.observe(el));
+    cleanups.push(() => statIO.disconnect());
+
     // --- Reveal on scroll
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: 0.25 });
     document.querySelectorAll<HTMLElement>(".stamp").forEach((el, i) => { el.style.animationDelay = i * 0.18 + "s"; });
-    document.querySelectorAll(".rv, .stamp").forEach((el) => io.observe(el));
+    document.querySelectorAll(".rv, .stamp, .manifest").forEach((el) => io.observe(el));
     cleanups.push(() => io.disconnect());
 
     // --- Enquiry form (preview: validates only, nothing is sent yet)
@@ -148,7 +169,7 @@ export default function Departures() {
       origin.setAttribute("cx", String(x)); origin.setAttribute("cy", String(y));
       tag.style.transform = "translate(" + (x + 14) + "px," + (y - 10) + "px)";
       let d = "M" + x + " " + y;
-      ["journeys", "proof", "services", "how", "final"].forEach((id, i) => {
+      ["journeys", "proof", "services", "manifest", "stories", "crew", "how", "final"].forEach((id, i) => {
         const y0 = docTop($(id));
         const nx = i % 2 === 0 ? R : L;
         d += " L" + x + " " + (y0 + 6) + " C" + x + " " + (y0 + 34) + " " + nx + " " + (y0 + 18) + " " + nx + " " + (y0 + 46);
