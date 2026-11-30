@@ -193,6 +193,10 @@ export default function Home() {
         <div className="wrap">
           <h2 className="rv">Everything on <em>the manifest.</em></h2>
           <p className="lede">End-to-end travel, from the first visa form to the last airport pickup. One team, one number to call.</p>
+          <figure className="banner">
+            <Image src="/founder/fira-barcelona.webp" alt="Avila travellers at a trade fair at Fira Barcelona" fill sizes="(max-width: 1240px) 100vw, 1240px" />
+            <figcaption><b className="d">Trade fairs, handled.</b> A group trip to Fira Barcelona, flights, visas and hotels arranged by Avila.</figcaption>
+          </figure>
           <ul className="tags">
             {services.map((sv, i) => (
               <li className="tag" key={sv} style={v({ "--i": String(i) })}>
@@ -220,6 +224,13 @@ export default function Home() {
 
       <section className="band crew" id="crew">
         <div className="wrap crew-grid">
+          <div className="album" aria-label={`Photos of ${founder.name}`}>
+            <div className="portrait"><Image src={founder.photo} alt={founder.name} fill sizes="(max-width: 700px) 80vw, 420px" /></div>
+            <figure className="polaroid">
+              <div className="pp"><Image src={founder.jetPhoto} alt={`${founder.name} boarding a private jet`} fill sizes="(max-width: 700px) 60vw, 300px" /></div>
+              <figcaption>Wheels up</figcaption>
+            </figure>
+          </div>
           <div className="captain rv">
             <span className="lab d">Captain</span>
             <div className="mono d" aria-hidden="true">LA</div>
@@ -228,10 +239,10 @@ export default function Home() {
             <p>{founder.bio}</p>
             <div className="years"><b className="d">{founder.years}+</b><span>years<br />in travel</span></div>
           </div>
-          <div>
+        </div>
+        <div className="wrap crewhead">
             <h2 className="rv">The crew behind <em>your journey.</em></h2>
             <p className="lede">A small, senior team. Every booking has a named person behind it, who picks up when you call.</p>
-          </div>
         </div>
         <div className="wrap">
           <ul className="badges">

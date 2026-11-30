@@ -63,6 +63,7 @@ export const clients: { name: string; logo: string }[] = [
   { name: "Aparna", logo: "/logos/aparna.webp" },
   { name: "Gland", logo: "/logos/gland.webp" },
   { name: "Everest Organics", logo: "/logos/everest-organics.webp" },
+  { name: "Meghmani Organics", logo: "/logos/meghmani-organics.webp" },
   { name: "Alkali Metals", logo: "/logos/alkali-metals.webp" },
   { name: "Ocimum Labs", logo: "/logos/ocimum-labs.webp" },
   { name: "Amish Crop Sciences", logo: "/logos/amish.webp" },
@@ -156,6 +157,8 @@ export const founder = {
   name: "Laxmi Angara",
   role: "Founder and Business Head",
   years: 23,
+  photo: "/founder/laxmi-angara.webp",
+  jetPhoto: "/founder/laxmi-with-jet.webp",
   bio: "Laxmi has spent more than 23 years in travel. Her customer-first way of working shaped Avila into a name companies and families trust, across corporate, leisure and custom-made travel.",
 };
 

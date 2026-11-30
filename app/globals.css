@@ -96,10 +96,10 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:1
 .path .btn{align-self:flex-start;margin-top:auto}
 .path .gate{position:absolute;right:24px;top:14px;font-size:96px;opacity:.16}
 .how{background:#fff}
-.journey{position:relative;margin-top:44px}
-.stops{display:grid;gap:clamp(56px,8vw,110px);position:relative}
-.stop{width:min(440px,78%);background:var(--card);border-radius:20px;padding:24px 26px;position:relative;z-index:1}
-.stop:nth-child(even){justify-self:end}
+
+
+
+
 .stop .lab{font:800 16px var(--ff-sign),sans-serif;color:var(--red)}
 .stop h3{font-size:28px;margin:6px 0 8px}
 .stop p{margin:0;color:var(--muted)}
@@ -173,7 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-bet
 .roster td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .roster td:first-child{font-weight:600}
 .roster td:last-child{color:var(--muted)}
-@media(max-width:700px){.ctrl>button{display:none}.bhead,.row{grid-template-columns:13fr 9fr}.c-time,.c-gate,.go{display:none}.links{display:none}.pass{grid-template-columns:minmax(0,1fr) 96px}.pass::before,.pass::after{right:84px}.stop{width:100%}.meta{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}.hero{min-height:auto}}
+@media(max-width:700px){.ctrl>button{display:none}.bhead,.row{grid-template-columns:13fr 9fr}.c-time,.c-gate,.go{display:none}.links{display:none}.pass{grid-template-columns:minmax(0,1fr) 96px}.pass::before,.pass::after{right:84px}.meta{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}.hero{min-height:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.stamp{opacity:.92}html{scroll-behavior:auto}.sky{display:none}.tag{opacity:1}}
 .manifest{background:#fff}
 
@@ -209,3 +209,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-bet
 .who span{font-size:13px;color:var(--muted)}
 @media(max-width:900px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.logo-tile{width:132px;height:76px;padding:10px 12px}.logo-tile img{max-width:106px;max-height:52px}.ph{height:140px}.path .shot{height:160px}}
+
+/* How it works: four stops in a row, joined by a flight path */
+.journey{position:relative;margin-top:36px}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative;counter-reset:stop}
+.stops::before{content:"";position:absolute;left:24px;right:24px;top:25px;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 16px)}
+.stop{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:44px 22px 24px;counter-increment:stop;transition:transform .3s,box-shadow .3s}
+.stop::before{content:counter(stop);position:absolute;left:22px;top:-25px;width:50px;height:50px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 24px var(--ff-sign),sans-serif;box-shadow:0 0 0 6px #fff}
+.how .stop h3{font-size:24px}
+.stop:hover{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(27,26,46,.45)}
+.stops{padding-top:25px}
+@media(max-width:900px){.stops{grid-template-columns:repeat(2,minmax(0,1fr))}.stops::before{display:none}}
+@media(max-width:520px){.stops{grid-template-columns:1fr;gap:14px;padding-top:0}.stop{padding:20px 20px 20px 86px}.stop::before{top:20px;left:20px;width:46px;height:46px;box-shadow:none}}
+
+/* Founder photos */
+.crew-grid{align-items:center}
+.album{position:relative;padding:0 18% 60px 0}
+.portrait{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(27,26,46,.6)}
+.portrait img{object-fit:cover;object-position:center 30%}
+.polaroid{position:absolute;right:0;bottom:0;width:58%;margin:0;background:#fff;padding:10px 10px 0;border-radius:6px;box-shadow:0 24px 44px -24px rgba(27,26,46,.55);transform:rotate(5deg);transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.polaroid:hover{transform:rotate(0) scale(1.04)}
+.pp{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3px}
+.pp img{object-fit:cover}
+.polaroid figcaption{font:800 18px var(--ff-sign),sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red);padding:8px 4px 10px}
+.crewhead{margin-top:clamp(48px,6vw,80px)}
+/* Trade-fair banner */
+.banner{position:relative;margin:28px 0 0;height:clamp(220px,30vw,340px);border-radius:24px;overflow:hidden}
+.banner img{object-fit:cover;object-position:center 40%}
+.banner figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 20px;color:#fff;background:linear-gradient(transparent,rgba(28,27,34,.78));font-size:15px;max-width:none}
+.banner figcaption b{display:block;font-size:30px;margin-bottom:4px}
+@media(max-width:700px){.album{padding:0 12% 50px 0}}

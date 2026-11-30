@@ -75,7 +75,7 @@
 2025/06/logo_lee-comp245842-removebg-preview-1.avif logos/lee-pharma 400
 2025/06/header-logo.png logos/inchem 400
 2025/06/gmk-labs-FULL-logo-2.webp logos/gmk-labs 400
-2025/05/IMG_0323-scaled.jpg founder/img-0323 1600
-2025/06/1-scaled.jpg founder/img-1 1600
-2025/05/IMG_1346-scaled.jpg founder/img-1346 1600
-2025/05/no_img.png logos/no-img 400
+2025/05/IMG_0323-scaled.jpg founder/fira-barcelona 1600
+2025/06/1-scaled.jpg founder/laxmi-angara 1600
+2025/05/IMG_1346-scaled.jpg founder/laxmi-with-jet 1600
+2025/05/no_img.png logos/meghmani-organics 400
