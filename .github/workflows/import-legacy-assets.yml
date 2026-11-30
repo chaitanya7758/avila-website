@@ -1,9 +1,7 @@
 name: Import photos and logos from the old site
+# Already run once (Nov 2026). Run it again by hand from the Actions tab if needed.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [scripts/legacy-assets.txt, scripts/import_legacy_assets.py, .github/workflows/import-legacy-assets.yml]
 permissions:
   contents: write
 jobs:

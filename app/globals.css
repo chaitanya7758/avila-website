@@ -86,8 +86,6 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:1
 .stamp small{font-size:13px;font-weight:600;margin-top:6px}
 .stamp.in{animation:stamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes stamp{0%{opacity:0;transform:scale(2.2) rotate(calc(var(--r) - 18deg))}70%{opacity:1}100%{opacity:.92;transform:scale(1) rotate(var(--r))}}
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;margin-top:clamp(40px,5vw,64px)}
-.track{display:flex;gap:64px;width:max-content;animation:slide 34s linear infinite;font:800 28px/1 var(--ff-sign),sans-serif;color:var(--muted)}
 @keyframes slide{to{transform:translateX(-50%)}}
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:36px}
 .path{border-radius:26px;padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;color:#fff}
@@ -142,7 +140,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-bet
 .stat .flip .t::after{background:rgba(255,255,255,.12)}
 .stat p{margin:12px 0 0;color:var(--muted);font-size:15px;max-width:24ch}
 .trusted{margin:clamp(40px,5vw,64px) 0 0;font-size:14px;color:var(--muted)}
-.trusted+.marquee{margin-top:12px}
 .lede{margin:12px 0 0;color:var(--muted);max-width:56ch}
 .tags{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 18px}
 .tag{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px 16px 16px 6px;padding:16px 18px 16px 46px;font-weight:500;line-height:1.3;transform-origin:22px 50%;display:flex;flex-direction:column;gap:4px;transition:transform .2s}
@@ -179,3 +176,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-bet
 @media(max-width:700px){.ctrl>button{display:none}.bhead,.row{grid-template-columns:13fr 9fr}.c-time,.c-gate,.go{display:none}.links{display:none}.pass{grid-template-columns:minmax(0,1fr) 96px}.pass::before,.pass::after{right:84px}.stop{width:100%}.meta{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}.hero{min-height:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.stamp{opacity:.92}html{scroll-behavior:auto}.sky{display:none}.tag{opacity:1}}
 .manifest{background:#fff}
+
+/* Boarding-pass photos */
+.ph{position:relative;height:170px;margin:-24px -26px 2px;border-radius:19px 0 0 0;overflow:hidden;background:var(--tint)}
+.ph img{object-fit:cover;transition:transform .6s ease}
+.pass:hover .ph img{transform:scale(1.06)}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,rgba(28,27,34,.35))}
+.badge{position:absolute;left:14px;top:14px;z-index:1;background:var(--ivory);color:var(--ink);font:600 12px var(--ff-body),sans-serif;padding:4px 10px;border-radius:999px}
+/* Client logo wall */
+.trusted{font-size:16px;color:var(--ink)}
+.logowall{margin-top:20px;display:grid;gap:16px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lrow{display:flex;gap:16px;width:max-content;animation:slide 70s linear infinite}
+.lrow.rev{animation-direction:reverse;animation-duration:80s}
+.logowall:hover .lrow{animation-play-state:paused}
+.logo-tile{flex:0 0 auto;width:168px;height:92px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;transition:transform .25s,box-shadow .25s}
+.logo-tile:hover{transform:translateY(-4px);box-shadow:0 14px 26px -18px rgba(27,26,46,.5)}
+.logo-tile img{display:block;width:auto;height:auto;max-width:132px;max-height:62px;object-fit:contain}
+/* Service photos */
+.path .shot{position:relative;height:200px;margin:calc(-1 * clamp(26px,3.4vw,44px)) calc(-1 * clamp(26px,3.4vw,44px)) 4px;overflow:hidden}
+.path .shot img{object-fit:cover;transition:transform .8s ease}
+.path:hover .shot img{transform:scale(1.05)}
+.path .gate{top:auto;bottom:10px;z-index:0}
+/* Crew badges */
+.badges{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+.crewcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 12px 0;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s}
+.crewcard:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 22px 36px -24px rgba(27,26,46,.45)}
+.crewcard .clip{position:absolute;top:8px;left:50%;width:38px;height:7px;margin-left:-19px;border-radius:99px;background:var(--line)}
+.pic{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#fff}
+.pic img{object-fit:cover;object-position:top center}
+.who{display:flex;flex-direction:column;gap:2px;padding:12px 6px 16px;border-top:3px solid var(--red);margin-top:0}
+.who b{font-size:16px;line-height:1.25}
+.who span{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.logo-tile{width:132px;height:76px;padding:10px 12px}.logo-tile img{max-width:106px;max-height:52px}.ph{height:140px}.path .shot{height:160px}}

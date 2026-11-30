@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Departures from "@/components/Departures";
 import { clients, contact, crew, enquiryOptions, founder, holidayPerks, services, stats, testimonials, trips } from "@/lib/site";
 
@@ -94,6 +95,10 @@ export default function Home() {
             {trips.map((p) => (
               <a className="pass" href="#final" data-opt={p.option} data-region={p.region} key={p.name}>
                 <div className="main">
+                  <div className="ph">
+                    <Image src={p.photo} alt={`${p.name} holiday`} fill sizes="(max-width: 700px) 70vw, 420px" />
+                    <span className="badge">{p.region === "Domestic" ? "India" : "International"}</span>
+                  </div>
                   <div className="route"><span className="code">{p.from}</span><i></i><span className="code">{p.to}</span></div>
                   <div className="cities"><span>{p.fromCity}</span><span>{p.toCity}</span></div>
                   <h3>{p.name}</h3>
@@ -134,11 +139,22 @@ export default function Home() {
             <div className="stamp" style={v({ "--c": "var(--red)", "--r": "-3deg" })}><b>24 / 7</b><small>Traveller hotline</small></div>
             <div className="stamp round" style={v({ "--c": "var(--ink)", "--r": "5deg" })}><b>1:1</b><small>Your own travel manager</small></div>
           </div>
-          <p className="trusted">Trusted by teams at</p>
-          <div className="marquee" aria-label={`Clients include ${clients.join(", ")}`}>
-            <div className="track" aria-hidden="true">
-              {[...clients, ...clients].map((c, i) => <span key={i}>{c}</span>)}
-            </div>
+          <p className="trusted">Trusted by <b>100+ companies</b>, from pharma labs to infrastructure firms</p>
+          <div className="logowall" aria-label={`Clients include ${clients.map((c) => c.name).join(", ")}`}>
+            {[0, 1].map((r) => {
+              const half = Math.ceil(clients.length / 2);
+              const row = r === 0 ? clients.slice(0, half) : clients.slice(half);
+              return (
+                <div className={`lrow${r ? " rev" : ""}`} key={r} aria-hidden="true">
+                  {[...row, ...row].map((c, i) => (
+                    <span className="logo-tile" key={i}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={c.logo} alt="" loading="lazy" decoding="async" />
+                    </span>
+                  ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -148,6 +164,7 @@ export default function Home() {
           <h2 className="rv">Two ways to <em>fly</em> with us.</h2>
           <div className="paths">
             <div className="path biz rv">
+              <div className="shot"><Image src="/scenes/aircraft.webp" alt="Business jet on the tarmac at dusk" fill sizes="(max-width: 900px) 100vw, 600px" /></div>
               <span className="gate d" aria-hidden="true">B</span>
               <h3>The travel desk your company doesn&apos;t need to hire.</h3>
               <ul>
@@ -159,6 +176,7 @@ export default function Home() {
               <a className="btn" href="#final" data-opt="Corporate account">Open a corporate account</a>
             </div>
             <div className="path hol rv">
+              <div className="shot"><Image src="/scenes/vacation.webp" alt="Green islands in a blue sea" fill sizes="(max-width: 900px) 100vw, 600px" /></div>
               <span className="gate d" aria-hidden="true">H</span>
               <h3>Holidays shaped around you, not a brochure.</h3>
               <ul>
@@ -212,14 +230,19 @@ export default function Home() {
           </div>
           <div>
             <h2 className="rv">The crew behind <em>your journey.</em></h2>
-            <table className="roster">
-              <caption className="sr">Avila team</caption>
-              <thead><tr><th scope="col">Name</th><th scope="col">Role</th></tr></thead>
-              <tbody>
-                {crew.map((c) => <tr key={c.name}><td>{c.name}</td><td>{c.role}</td></tr>)}
-              </tbody>
-            </table>
+            <p className="lede">A small, senior team. Every booking has a named person behind it, who picks up when you call.</p>
           </div>
+        </div>
+        <div className="wrap">
+          <ul className="badges">
+            {crew.map((c, i) => (
+              <li className="crewcard" key={c.name} style={v({ "--i": String(i) })}>
+                <div className="pic"><Image src={c.photo} alt={c.name} fill sizes="(max-width: 700px) 45vw, 260px" /></div>
+                <div className="who"><b>{c.name}</b><span>{c.role}</span></div>
+                <span className="clip" aria-hidden="true"></span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
