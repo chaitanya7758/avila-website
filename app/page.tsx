@@ -3,10 +3,11 @@ import Hero from "@/components/Hero";
 import Tours from "@/components/Tours";
 import EnquiryForm from "@/components/EnquiryForm";
 import PlanButton from "@/components/PlanButton";
+import Reveal from "@/components/Reveal";
 import { clients, contact, founder, holidayPerks, services, testimonials } from "@/lib/site";
 
 // A short, recognisable selection for the "trusted by" strip.
-const featuredClients = ["AVEVA", "Aparna", "Meghmani Organics", "Alkali Metals", "FTCCI", "Ocimum Labs", "Malladi", "Centre for Good Governance"]
+const featuredClients = ["AVEVA", "Aparna", "Meghmani Organics", "Alkali Metals", "FTCCI", "Ocimum Labs", "Malladi", "Centre for Good Governance", "Sainor Laboratories", "Tyche Industries", "Auro Infra", "Credo Life Sciences"]
   .map((n) => clients.find((c) => c.name === n))
   .filter((c): c is (typeof clients)[number] => Boolean(c));
 
@@ -24,7 +25,7 @@ export default function Home() {
             <a href="#about">About</a>
           </div>
           <a className="nav-phone" href={contact.phoneHref}>{contact.phone}</a>
-          <PlanButton className="btn primary small">Plan a trip</PlanButton>
+          <PlanButton className="btn night small">Plan a trip</PlanButton>
         </div>
       </nav>
 
@@ -34,11 +35,13 @@ export default function Home() {
         <section className="clients" aria-label="Clients">
           <div className="wrap">
             <p>Trusted by more than 100 companies and families, from pharma labs to infrastructure firms.</p>
-            <ul>
-              {featuredClients.map((c) => (
-                <li key={c.name}>
+          </div>
+          <div className="marquee" aria-label={`Clients include ${featuredClients.map((c) => c.name).join(", ")}`}>
+            <ul aria-hidden="true">
+              {[...featuredClients, ...featuredClients].map((c, i) => (
+                <li key={i}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.logo} alt={c.name} loading="lazy" decoding="async" />
+                  <img src={c.logo} alt="" loading="lazy" decoding="async" />
                 </li>
               ))}
             </ul>
@@ -47,16 +50,16 @@ export default function Home() {
 
         <section className="section" id="holidays">
           <div className="wrap">
-            <div className="section-head">
+            <Reveal className="section-head">
               <h2>Holidays we plan most often</h2>
               <p>Each one is a starting point. Tell us your dates, budget and pace, and we shape the plan around you within 24 hours.</p>
-            </div>
+            </Reveal>
             <Tours />
             <p className="aside">Thinking of somewhere else? <PlanButton className="link">Tell us where</PlanButton> and we&apos;ll plan it.</p>
           </div>
         </section>
 
-        <section className="section tinted" id="corporate">
+        <section className="section night" id="corporate">
           <div className="wrap ways">
             <article className="way">
               <div className="way-photo"><Image src="/scenes/aircraft.webp" alt="Business jet on the tarmac at dusk" fill sizes="(max-width: 900px) 100vw, 560px" /></div>
@@ -68,7 +71,7 @@ export default function Home() {
                 <li>Business visas for audits, conferences and plant visits</li>
                 <li>Re-routing at 3 am when a flight is cancelled</li>
               </ul>
-              <PlanButton className="btn primary" option="Corporate account">Open a corporate account</PlanButton>
+              <PlanButton className="btn gold" option="Corporate account">Open a corporate account</PlanButton>
             </article>
             <article className="way">
               <div className="way-photo"><Image src="/scenes/vacation.webp" alt="Green islands in a blue sea" fill sizes="(max-width: 900px) 100vw, 560px" /></div>
@@ -77,33 +80,36 @@ export default function Home() {
               <ul>
                 {holidayPerks.slice(0, 4).map((h) => <li key={h}>{h}</li>)}
               </ul>
-              <a className="btn quiet" href="#holidays">See holidays</a>
+              <a className="btn ghost" href="#holidays">See holidays</a>
             </article>
           </div>
         </section>
 
         <section className="section" id="services">
           <div className="wrap services">
-            <div className="section-head">
+            <Reveal className="section-head">
               <h2>Everything else, handled</h2>
               <p>From the first visa form to the last airport pickup. One team, one number to call.</p>
-            </div>
+            </Reveal>
             <ul className="service-list">
               {services.map((s) => <li key={s}>{s}</li>)}
             </ul>
           </div>
         </section>
 
-        <section className="section tinted" id="about">
+        <section className="section sand" id="about">
           <div className="wrap founder">
-            <div className="arch founder-arch">
-              <Image src={founder.photo} alt={founder.name} fill sizes="(max-width: 900px) 80vw, 420px" />
+            <div className="founder-media">
+              <div className="arch-frame" aria-hidden="true" />
+              <div className="arch founder-arch">
+                <Image src={founder.photo} alt={founder.name} fill sizes="(max-width: 900px) 80vw, 420px" />
+              </div>
             </div>
-            <div className="founder-copy">
+            <Reveal className="founder-copy">
               <h2>A name families and companies have trusted for 23 years</h2>
               <p>{founder.bio}</p>
               <p className="sign"><b>{founder.name}</b>{founder.role}</p>
-            </div>
+            </Reveal>
           </div>
           <div className="wrap">
             <ul className="reviews">

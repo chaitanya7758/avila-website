@@ -61,7 +61,7 @@ export default function EnquiryForm() {
         </label>
       </div>
       {error && <p className="form-error" role="alert">{error}</p>}
-      <button className="btn accent" type="submit">Send enquiry</button>
+      <button className="btn gold" type="submit">Send enquiry</button>
     </form>
   );
 }
