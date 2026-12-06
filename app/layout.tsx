@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Kalam, Mukta, Rozha_One } from "next/font/google";
 import "./globals.css";
 
-// Bodoni Moda has an optical-size axis: hairline contrast at display sizes, sturdier at small ones.
-const bodoni = Bodoni_Moda({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--ff-head" });
-const hanken = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--ff-body" });
+// All three faces come from Indian type designers.
+// Rozha One (Indian Type Foundry): high-contrast display serif for headlines.
+const rozha = Rozha_One({ subsets: ["latin"], weight: "400", variable: "--ff-head" });
+// Mukta (Ek Type, Mumbai): warm humanist sans for reading.
+const mukta = Mukta({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--ff-body" });
+// Kalam (Indian Type Foundry): handwriting, used only on the postcards.
+const kalam = Kalam({ subsets: ["latin"], weight: ["400", "700"], variable: "--ff-hand" });
 
 // While this is a review preview, keep search engines out.
 // Set NEXT_PUBLIC_ALLOW_INDEXING=true on the production deployment to open it up.
@@ -22,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#1A2550" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${bodoni.variable} ${hanken.variable}`}>
+    <html lang="en-IN" className={`${rozha.variable} ${mukta.variable} ${kalam.variable}`}>
       <body>{children}</body>
     </html>
   );
