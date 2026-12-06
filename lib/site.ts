@@ -123,16 +123,19 @@ export const testimonials = [
   {
     name: "Anisha Goel",
     trip: "Custom holiday",
+    stamp: "/destinations/kerala.webp",
     quote: "Everything was meticulously planned and customized to perfection, tailored precisely to my preferences. Thank you for making my journey unforgettable!",
   },
   {
     name: "Sarath & Sushmita",
     trip: "Rajasthan",
+    stamp: "/destinations/madhya-pradesh.webp",
     quote: "Every hotel provided was a heritage property which gave the feel of Rajasthan. On the whole it was really a great experience and I would definitely recommend to plan tours with Avila.",
   },
   {
     name: "Dr. Akash",
     trip: "South of Portugal",
+    stamp: "/destinations/europe.webp",
     quote: "It was a wonderful trip to South of Portugal & we enjoyed it. Please convey my thanks to Ms. Laxmi.",
   },
 ];

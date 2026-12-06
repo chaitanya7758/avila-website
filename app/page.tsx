@@ -2,10 +2,10 @@ import Image from "next/image";
 import Hero from "@/components/Hero";
 import Nav from "@/components/Nav";
 import Tours from "@/components/Tours";
+import Postcards from "@/components/Postcards";
 import EnquiryForm from "@/components/EnquiryForm";
 import PlanButton from "@/components/PlanButton";
-import Reveal from "@/components/Reveal";
-import { clients, contact, founder, holidayPerks, services, testimonials } from "@/lib/site";
+import { clients, contact, founder, holidayPerks, services } from "@/lib/site";
 
 // A short, recognisable selection for the "trusted by" strip.
 const featuredClients = ["AVEVA", "Aparna", "Meghmani Organics", "Alkali Metals", "FTCCI", "Ocimum Labs", "Malladi", "Centre for Good Governance", "Sainor Laboratories", "Tyche Industries", "Auro Infra", "Credo Life Sciences"]
@@ -39,10 +39,10 @@ export default function Home() {
 
         <section className="section" id="holidays">
           <div className="wrap">
-            <Reveal className="section-head">
+            <div className="section-head">
               <h2>Holidays we plan most often</h2>
               <p>Each one is a starting point. Tell us your dates, budget and pace, and we shape the plan around you within 24 hours.</p>
-            </Reveal>
+            </div>
             <Tours />
             <p className="aside">Thinking of somewhere else? <PlanButton className="link">Tell us where</PlanButton> and we&apos;ll plan it.</p>
           </div>
@@ -76,10 +76,10 @@ export default function Home() {
 
         <section className="section" id="services">
           <div className="wrap services">
-            <Reveal className="section-head">
+            <div className="section-head">
               <h2>Everything else, handled</h2>
               <p>From the first visa form to the last airport pickup. One team, one number to call.</p>
-            </Reveal>
+            </div>
             <ul className="service-list">
               {services.map((s) => <li key={s}>{s}</li>)}
             </ul>
@@ -94,23 +94,14 @@ export default function Home() {
                 <Image src={founder.photo} alt={founder.name} fill sizes="(max-width: 900px) 80vw, 420px" />
               </div>
             </div>
-            <Reveal className="founder-copy">
+            <div className="founder-copy">
               <h2>A name families and companies have trusted for 23 years</h2>
               <p>{founder.bio}</p>
               <p className="sign"><b>{founder.name}</b>{founder.role}</p>
-            </Reveal>
+            </div>
           </div>
           <div className="wrap">
-            <ul className="reviews">
-              {testimonials.map((t) => (
-                <li key={t.name}>
-                  <figure>
-                    <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-                    <figcaption><b>{t.name}</b>, {t.trip}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <Postcards />
           </div>
         </section>
 
