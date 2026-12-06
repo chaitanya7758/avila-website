@@ -79,3 +79,5 @@
 2025/06/1-scaled.jpg founder/laxmi-angara 1600
 2025/05/IMG_1346-scaled.jpg founder/laxmi-with-jet 1600
 2025/05/no_img.png logos/meghmani-organics 400
+2025/05/LOGO-3.png brand/avila-logo 800
+2025/05/logo_high_contrast.png brand/avila-logo-high-contrast 800
