@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Hero from "@/components/Hero";
+import Nav from "@/components/Nav";
 import Tours from "@/components/Tours";
 import EnquiryForm from "@/components/EnquiryForm";
 import PlanButton from "@/components/PlanButton";
@@ -15,19 +16,7 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <nav className="nav" aria-label="Main">
-        <div className="wrap nav-row">
-          <a className="logo" href="#top" aria-label="Avila Tours and Travels, home">Avila</a>
-          <div className="nav-links">
-            <a href="#holidays">Holidays</a>
-            <a href="#corporate">Corporate travel</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-          </div>
-          <a className="nav-phone" href={contact.phoneHref}>{contact.phone}</a>
-          <PlanButton className="btn night small">Plan a trip</PlanButton>
-        </div>
-      </nav>
+      <Nav />
 
       <main id="main">
         <Hero />
@@ -148,7 +137,7 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer-row">
           <div>
-            <span className="logo">Avila</span>
+            <Image className="footer-logo" src="/brand/avila-logo.webp" alt="Avila International logo" width={132} height={119} />
             <p>{contact.company}<br />IATA-accredited. Serving travellers across India and abroad.</p>
           </div>
           <div className="footer-links">
