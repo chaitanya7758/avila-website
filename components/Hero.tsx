@@ -20,7 +20,6 @@ export default function Hero() {
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const frameY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
   const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0.25]);
 
@@ -86,7 +85,7 @@ export default function Hero() {
           onBlur={() => setPaused(false)}
         >
           <div className="hero-stage">
-            <motion.div className="arch-frame" aria-hidden="true" style={reduce ? undefined : { y: frameY }} />
+            <div className="arch-frame" aria-hidden="true" />
             <motion.div
               className="arch hero-arch"
               initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
