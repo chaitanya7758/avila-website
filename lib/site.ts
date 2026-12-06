@@ -1,5 +1,5 @@
 // Everything a non-developer is likely to change lives here:
-// contact details, board destinations, journeys and client names.
+// contact details, hero photos, holidays, services and client names.
 
 export const contact = {
   phone: "+91 40 3517 7787",
@@ -10,20 +10,12 @@ export const contact = {
   headOffice: "Hyderabad", // not shown prominently: Avila serves travellers across India
 };
 
-// [board name, gate, remark, enquiry option]
-export const boardDestinations: [string, string, string, string][] = [
-  ["PARIS", "B4", "Boarding", "Europe"],
-  ["BALI", "H2", "On time", "Bali"],
-  ["LEH LADAKH", "H7", "On time", "Ladakh"],
-  ["ZURICH", "B1", "Final call", "Europe"],
-  ["KOCHI", "H3", "On time", "Kerala"],
-  ["DUBAI", "B6", "Boarding", "Dubai"],
-  ["ISTANBUL", "H5", "On time", "Turkey"],
-  ["SINGAPORE", "B2", "Delayed", "Singapore"],
-  ["HANOI", "H8", "On time", "Vietnam"],
-  ["COLOMBO", "H1", "Boarding", "Sri Lanka"],
-  ["MANALI", "H4", "On time", "Himachal"],
-  ["ROME", "B3", "On time", "Europe"],
+// The large arch photo in the hero rotates through these.
+export const heroSlides = [
+  { name: "Kerala", note: "Backwaters, Kathakali and slow days by the sea", photo: "/destinations/kerala.webp", alt: "Kathakali dancers in full costume at a street festival in Kerala" },
+  { name: "Ladakh", note: "High passes and the quiet of the mountains", photo: "/destinations/ladakh.webp", alt: "Snow-capped mountains above a green valley in Ladakh" },
+  { name: "Europe", note: "Seven countries, one easy itinerary", photo: "/destinations/europe.webp", alt: "Sunset over grand old buildings in a European city" },
+  { name: "Tamil Nadu", note: "Temple towns and living traditions", photo: "/destinations/tamil-nadu.webp", alt: "A colourful carved temple tower in Tamil Nadu" },
 ];
 
 export const enquiryOptions = [
@@ -108,14 +100,6 @@ export const clients: { name: string; logo: string }[] = [
   { name: "Pravesha", logo: "/logos/pravesha.webp" },
   { name: "Lee Pharma", logo: "/logos/lee-pharma.webp" },
   { name: "GMK Labs", logo: "/logos/gmk-labs.webp" },
-];
-
-// Flip-counter stats. Text is shown on split-flap tiles, so keep it short.
-export const stats = [
-  { value: "23+", label: "Years our founder has spent in travel" },
-  { value: "100+", label: "Companies and families who travel with us" },
-  { value: "4.88", label: "Average rating from our clients" },
-  { value: "15", label: "Travel services under one roof" },
 ];
 
 export const services = [

@@ -4,7 +4,7 @@ The public website for Avila Tours & Travels (avila.co.in), built with Next.js a
 
 ## Editing content
 
-Most text people change often lives in `lib/site.ts`: phone and email, the departure-board destinations, the journeys ("boarding passes") and client names. The page layout is in `app/page.tsx` and the styling in `app/globals.css`.
+Most text people change often lives in `lib/site.ts`: phone and email, the hero photos, the holidays, services, reviews and client names. The page layout is in `app/page.tsx` and the styling in `app/globals.css`.
 
 ## Running it locally
 
