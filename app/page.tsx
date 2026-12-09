@@ -7,7 +7,7 @@ import EnquiryForm from "@/components/EnquiryForm";
 import PlanButton from "@/components/PlanButton";
 import Recognition from "@/components/Recognition";
 import AnimatedLogo from "@/components/AnimatedLogo";
-import { clients, contact, crew, divisions, founder, services, stats, whyAvila } from "@/lib/site";
+import { clients, contact, divisions, founder, services, stats, whyAvila } from "@/lib/site";
 
 // A short, recognisable selection for the "trusted by" strip.
 const featuredClients = ["AVEVA", "Aparna", "Meghmani Organics", "Alkali Metals", "FTCCI", "Ocimum Labs", "Malladi", "Centre for Good Governance", "Sainor Laboratories", "Tyche Industries", "Auro Infra", "Credo Life Sciences"]
@@ -104,14 +104,6 @@ export default function Home() {
               <h2>A name families and companies have trusted for over 25 years</h2>
               <p>{founder.bio}</p>
               <p className="sign"><b>{founder.name}</b>{founder.role}</p>
-              <ul className="crew" aria-label="The Avila team">
-                {crew.slice(0, 6).map((c) => (
-                  <li key={c.name}>
-                    <Image src={c.photo} alt="" width={56} height={56} />
-                    <span><b>{c.name}</b>{c.role}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
           <div className="wrap">
@@ -146,7 +138,7 @@ export default function Home() {
             <div>
               <p className="footer-name">Avila International</p>
               <p className="footer-tag">Delivering seamless travel. Building lasting partnerships.</p>
-              <p>{contact.company}. Serving travellers across India and abroad.</p>
+              <p>{contact.company}. Serving travellers across India and internationally.</p>
             </div>
           </div>
           <div className="footer-cols">

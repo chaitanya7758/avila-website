@@ -9,11 +9,11 @@ import { planTrip } from "@/lib/plan";
 
 const filters = [
   { key: "All", label: "All" },
-  { key: "International", label: "Abroad" },
+  { key: "International", label: "International" },
   { key: "Domestic", label: "In India" },
 ] as const;
 
-// Keep the first view short: a mix of the most-asked-for trips abroad and in India.
+// Keep the first view short: a mix of the most-asked-for international and domestic trips.
 const featured = ["Europe Classic", "Bali", "Dubai", "Turkey", "Kerala", "Ladakh", "Tamil Nadu", "Sri Lanka"];
 
 export default function Tours() {
@@ -60,7 +60,7 @@ export default function Tours() {
                 <TiltCard className="tilt">
                   <div className="arch tour-arch">
                     <Image src={t.photo} alt="" fill sizes="(max-width: 600px) 45vw, (max-width: 1000px) 30vw, 280px" />
-                    <span className="tour-region">{t.region === "Domestic" ? "India" : "Abroad"}</span>
+                    <span className="tour-region">{t.region === "Domestic" ? "India" : "International"}</span>
                   </div>
                 </TiltCard>
                 <h3>{t.name}</h3>

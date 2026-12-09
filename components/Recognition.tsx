@@ -2,17 +2,30 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { award, credentials } from "@/lib/site";
+import { awardPhotos, certificates, type RecognitionItem } from "@/lib/site";
 
-type Doc = { src: string; alt: string; w: number; h: number };
+// Awards and accreditations as a gallery: the award photos and the certificates lead,
+// each with a one-line caption. Any image opens full size in a native <dialog>.
+function Gallery({ items, className, open }: { items: RecognitionItem[]; className: string; open: (i: RecognitionItem) => void }) {
+  return (
+    <ul className={`rec-gallery ${className}`} style={{ gridTemplateColumns: items.map((i) => `${(i.w / i.h).toFixed(3)}fr`).join(" ") }}>
+      {items.map((it) => (
+        <li key={it.src}>
+          <button type="button" className="rec-frame" onClick={() => open(it)} aria-label={`View full size: ${it.title}`}>
+            <Image src={it.src} alt={it.alt} width={it.w} height={it.h} sizes="(max-width: 700px) 90vw, 420px" />
+          </button>
+          <p className="rec-cap"><b>{it.title}</b>{it.note}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-// Awards and accreditations. Everything is visible without scrolling tricks;
-// the certificates open full size in a native <dialog>.
 export default function Recognition() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [doc, setDoc] = useState<Doc | null>(null);
+  const [doc, setDoc] = useState<RecognitionItem | null>(null);
 
-  const open = (d: Doc) => {
+  const open = (d: RecognitionItem) => {
     setDoc(d);
     dialog.current?.showModal();
   };
@@ -20,66 +33,13 @@ export default function Recognition() {
   return (
     <section className="section recognition" id="awards" aria-labelledby="awards-title">
       <div className="wrap">
-        <div className="section-head">
+        <div className="rec-head">
+          <span className="rec-kicker">Award winner 2026</span>
           <h2 id="awards-title">Awarded and accredited</h2>
-          <p>Trusted credentials stand behind every journey we plan, from IATA accreditation to an industry award for excellence in tourism.</p>
+          <p>Honoured with the FTCCI Excellence Award for Tourism Promotion &amp; Hospitality, and backed by IATA, ETOA and Amadeus.</p>
         </div>
-
-        <div className="rec-grid">
-          <article className="award-card">
-            <button
-              type="button"
-              className="award-poster"
-              onClick={() => open({ src: award.image, alt: `${award.title}: ${award.category}`, w: 1200, h: 1673 })}
-              aria-label={`View the ${award.title} announcement`}
-            >
-              <Image src={award.image} alt={`${award.title} announcement with the Avila team receiving the award`} fill sizes="(max-width: 900px) 90vw, 300px" />
-            </button>
-            <div className="award-copy">
-              <div className="award-badge">
-                <Image src={award.logo} alt="FTCCI emblem" width={64} height={64} />
-                <span>Award winner<b>2026</b></span>
-              </div>
-              <h3>{award.title}</h3>
-              <p className="award-cat">{award.category}</p>
-              <dl className="award-facts">
-                <div><dt>Presented by</dt><dd>{award.by}</dd></div>
-                <div><dt>Date</dt><dd>{award.date}</dd></div>
-                <div><dt>Honour</dt><dd>{award.conferred}</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <ul className="cred-list">
-            {credentials.map((c) => (
-              <li key={c.name} className="cred">
-                {"doc" in c && c.doc ? (
-                  <button
-                    type="button"
-                    className="cred-thumb doc"
-                    onClick={() => open({ src: c.doc!, alt: c.docAlt!, w: c.docW!, h: c.docH! })}
-                    aria-label={`View the ${c.name} certificate`}
-                  >
-                    <Image src={c.doc} alt="" fill sizes="96px" />
-                  </button>
-                ) : (
-                  <span className="cred-thumb">
-                    <Image src={c.logo!} alt={c.logoAlt!} fill sizes="96px" />
-                  </span>
-                )}
-                <div>
-                  <h3>{c.name}</h3>
-                  <p>{c.detail}</p>
-                  {"doc" in c && c.doc && (
-                    <button type="button" className="cred-view" onClick={() => open({ src: c.doc!, alt: c.docAlt!, w: c.docW!, h: c.docH! })}>
-                      View certificate
-                    </button>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Gallery items={awardPhotos} className="awards" open={open} />
+        <Gallery items={certificates} className="certs" open={open} />
       </div>
 
       <dialog ref={dialog} className="doc-view" onClick={(e) => e.target === dialog.current && dialog.current?.close()}>
