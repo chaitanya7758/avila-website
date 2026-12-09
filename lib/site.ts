@@ -104,7 +104,7 @@ export const clients: { name: string; logo: string }[] = [
 
 // From the official company profile (Dec 2026): 16 products and services.
 export const services = [
-  "Corporate travel management", "Flights, domestic and international", "Hotels in India and abroad",
+  "Corporate travel management", "Flights, domestic and international", "Hotels, domestic and international",
   "Visa facilitation", "Passport assistance", "Travel insurance", "Web and tele check-in for senior executives",
   "Airport transfers", "Car rental", "Eurail and BritRail passes", "Cruise bookings", "Leisure holiday packages",
   "MICE and conference management", "Incentive tours", "Translation services", "Consulate and document legalisation",
@@ -121,7 +121,7 @@ export const divisions = [
   },
   {
     name: "Luxury leisure",
-    line: "Tailor-made holidays in India and abroad. Unique, comfortable and unforgettable.",
+    line: "Tailor-made domestic and international holidays. Unique, comfortable and unforgettable.",
     photo: "/scenes/vacation.webp", alt: "Green islands in a blue sea",
     items: ["Customised luxury holidays", "Family vacations", "Honeymoons", "Festival journeys", "Group tours", "Exclusive getaways"],
     cta: "Somewhere else",
@@ -157,35 +157,21 @@ export const stats = [
 ];
 
 // Accreditations and awards, from the credentials deck. Images in public/recognition/.
-export const award = {
-  title: "FTCCI Excellence Award 2026",
-  category: "Excellence in Tourism Promotion & Hospitality",
-  by: "Federation of Telangana Chambers of Commerce and Industry, est. 1917",
-  date: "9 June 2026",
-  conferred: "Conferred by the Hon'ble Chief Minister of Telangana, Sri A. Revanth Reddy",
-  image: "/recognition/ftcci-award.webp",
-  logo: "/recognition/ftcci-logo.webp",
-};
+// The awards section is a photo gallery: each item shows the image itself, with a short caption.
+export type RecognitionItem = { src: string; w: number; h: number; alt: string; title: string; note: string };
 
-export const credentials = [
-  {
-    name: "IATA accredited",
-    detail: "International Air Transport Association certified travel agent. IATA code 14016531, valid 2026.",
-    doc: "/recognition/iata-certificate.webp", docAlt: "IATA Certificate of Accreditation for Avila Tours and Travels Private Limited, 2026",
-    docW: 1400, docH: 990,
-  },
-  {
-    name: "Amadeus GDS partner",
-    detail: "Amadeus Selling Platform user since December 2022, recommended for IATA accreditation by Amadeus India.",
-    logo: "/recognition/amadeus-logo.webp", logoAlt: "Amadeus Global Travel Distribution",
-  },
-  {
-    name: "ETOA member 2026",
-    detail: "Member of the European Tourism Association, the trade body for tour operators selling Europe.",
-    doc: "/recognition/etoa-certificate.webp", docAlt: "ETOA certificate: Avila Tours and Travels Pvt Ltd is a member of ETOA 2026",
-    docW: 1100, docH: 1555,
-  },
+export const awardPhotos: RecognitionItem[] = [
+  { src: "/recognition/award-photo-1.webp", w: 656, h: 782, alt: "Laxmi Angara holding the FTCCI Excellence Award 2026 trophy at the ceremony", title: "FTCCI Excellence Award 2026", note: "Excellence in Tourism Promotion & Hospitality" },
+  { src: "/recognition/award-photo-2.webp", w: 660, h: 782, alt: "The Avila team with the FTCCI Excellence Award trophy and citation", title: "Receiving the award", note: "9 June 2026, from the Hon'ble Chief Minister of Telangana" },
+  { src: "/recognition/ftcci-award.webp", w: 1200, h: 1673, alt: "FTCCI Excellence Awards 2026 announcement: Avila Tours & Travels Pvt. Ltd. honoured for Excellence in Tourism Promotion & Hospitality", title: "Presented by FTCCI", note: "Federation of Telangana Chambers of Commerce and Industry" },
 ];
+
+export const certificates: RecognitionItem[] = [
+  { src: "/recognition/iata-certificate.webp", w: 1400, h: 990, alt: "IATA Certificate of Accreditation for Avila Tours and Travels Private Limited, 2026", title: "IATA accredited", note: "Certified travel agent, IATA code 14016531" },
+  { src: "/recognition/etoa-certificate.webp", w: 1100, h: 1555, alt: "ETOA certificate: Avila Tours and Travels Pvt Ltd is a member of ETOA 2026", title: "ETOA member 2026", note: "European Tourism Association" },
+  { src: "/recognition/amadeus-letter.webp", w: 1100, h: 1555, alt: "Letter from Amadeus India recommending Avila Tours and Travels for IATA accreditation", title: "Amadeus GDS partner", note: "Selling Platform user since 2022" },
+];
+
 
 
 export const holidayPerks = [
