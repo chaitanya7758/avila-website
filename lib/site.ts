@@ -102,13 +102,91 @@ export const clients: { name: string; logo: string }[] = [
   { name: "GMK Labs", logo: "/logos/gmk-labs.webp" },
 ];
 
+// From the official company profile (Dec 2026): 16 products and services.
 export const services = [
-  "Corporate travel management", "Leisure travel, domestic and overseas", "Conference and incentive tours",
-  "Meetings and exhibitions", "Event management", "Trade fairs and specialised tours", "Visa services",
-  "Passport services", "FRRO registration for foreign nationals", "Translation and consulate legalisation",
-  "Overseas travel insurance", "Hotels in India and abroad", "Car rental", "Eurail and BritRail tickets",
-  "Air tickets, domestic and international",
+  "Corporate travel management", "Flights, domestic and international", "Hotels in India and abroad",
+  "Visa facilitation", "Passport assistance", "Travel insurance", "Web and tele check-in for senior executives",
+  "Airport transfers", "Car rental", "Eurail and BritRail passes", "Cruise bookings", "Leisure holiday packages",
+  "MICE and conference management", "Incentive tours", "Translation services", "Consulate and document legalisation",
 ];
+
+// The four specialised divisions from the company profile.
+export const divisions = [
+  {
+    name: "Corporate & business travel",
+    line: "Travel programmes that cut cost and keep executives moving, with support before, during and after every trip.",
+    photo: "/scenes/aircraft.webp", alt: "Business jet on the tarmac at dusk",
+    items: ["Corporate conferences", "Regional meetings", "Buyer-seller meets", "Annual offsites", "Team building", "Executive retreats"],
+    cta: "Corporate account",
+  },
+  {
+    name: "Luxury leisure",
+    line: "Tailor-made holidays in India and abroad. Unique, comfortable and unforgettable.",
+    photo: "/scenes/vacation.webp", alt: "Green islands in a blue sea",
+    items: ["Customised luxury holidays", "Family vacations", "Honeymoons", "Festival journeys", "Group tours", "Exclusive getaways"],
+    cta: "Somewhere else",
+  },
+  {
+    name: "MICE",
+    line: "Meetings, incentives, conferences and exhibitions, from venue and logistics to the last delegate home.",
+    photo: "/scenes/main.webp", alt: "A waterfront city skyline under evening clouds",
+    items: ["Meetings", "Incentive programmes", "Conferences", "Product launches", "Dealer meets", "Reward and recognition tours"],
+    cta: "Corporate account",
+  },
+  {
+    name: "Trade fairs & exhibitions",
+    line: "Delegations to trade fairs in India and worldwide, so your team can focus on the business.",
+    photo: "/founder/fira-barcelona.webp", alt: "Avila delegation at the Fira Barcelona trade fair",
+    items: ["Flights", "Visa assistance", "Hotels near the venue", "Ground transport", "Exhibition registration", "Local assistance"],
+    cta: "Corporate account",
+  },
+];
+
+export const whyAvila = [
+  { title: "25+ years of trust", text: "Founded by professionals with over 25 years in global travel management." },
+  { title: "24/7 assistance", text: "Round-the-clock support, and immediate help when plans are disrupted." },
+  { title: "One account manager", text: "A single point of contact for faster answers and seamless coordination." },
+  { title: "Fair, transparent pricing", text: "Competitive fares and rates, without cutting corners on service." },
+];
+
+export const stats = [
+  { value: "25+", label: "years in global travel" },
+  { value: "100+", label: "corporate and family clients" },
+  { value: "4", label: "accreditations and awards" },
+  { value: "24/7", label: "travel assistance" },
+];
+
+// Accreditations and awards, from the credentials deck. Images in public/recognition/.
+export const award = {
+  title: "FTCCI Excellence Award 2026",
+  category: "Excellence in Tourism Promotion & Hospitality",
+  by: "Federation of Telangana Chambers of Commerce and Industry, est. 1917",
+  date: "9 June 2026",
+  conferred: "Conferred by the Hon'ble Chief Minister of Telangana, Sri A. Revanth Reddy",
+  image: "/recognition/ftcci-award.webp",
+  logo: "/recognition/ftcci-logo.webp",
+};
+
+export const credentials = [
+  {
+    name: "IATA accredited",
+    detail: "International Air Transport Association certified travel agent. IATA code 14016531, valid 2026.",
+    doc: "/recognition/iata-certificate.webp", docAlt: "IATA Certificate of Accreditation for Avila Tours and Travels Private Limited, 2026",
+    docW: 1400, docH: 990,
+  },
+  {
+    name: "Amadeus GDS partner",
+    detail: "Amadeus Selling Platform user since December 2022, recommended for IATA accreditation by Amadeus India.",
+    logo: "/recognition/amadeus-logo.webp", logoAlt: "Amadeus Global Travel Distribution",
+  },
+  {
+    name: "ETOA member 2026",
+    detail: "Member of the European Tourism Association, the trade body for tour operators selling Europe.",
+    doc: "/recognition/etoa-certificate.webp", docAlt: "ETOA certificate: Avila Tours and Travels Pvt Ltd is a member of ETOA 2026",
+    docW: 1100, docH: 1555,
+  },
+];
+
 
 export const holidayPerks = [
   "Home-style food wherever you go",
@@ -143,10 +221,10 @@ export const testimonials = [
 export const founder = {
   name: "Laxmi Angara",
   role: "Founder and Business Head",
-  years: 23,
+  years: 25,
   photo: "/founder/laxmi-angara.webp",
   jetPhoto: "/founder/laxmi-with-jet.webp",
-  bio: "Laxmi has spent more than 23 years in travel. Her customer-first way of working shaped Avila into a name companies and families trust, across corporate, leisure and custom-made travel.",
+  bio: "Avila International is the trade name of Avila Tours and Travels Pvt. Ltd., founded by professionals with more than 25 years in global travel management. Laxmi's customer-first way of working shaped it into a name companies and families trust, across corporate travel, luxury holidays, MICE and trade fairs.",
 };
 
 export const crew = [

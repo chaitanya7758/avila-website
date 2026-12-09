@@ -5,7 +5,9 @@ import Tours from "@/components/Tours";
 import Postcards from "@/components/Postcards";
 import EnquiryForm from "@/components/EnquiryForm";
 import PlanButton from "@/components/PlanButton";
-import { clients, contact, founder, holidayPerks, services } from "@/lib/site";
+import Recognition from "@/components/Recognition";
+import AnimatedLogo from "@/components/AnimatedLogo";
+import { clients, contact, crew, divisions, founder, services, stats, whyAvila } from "@/lib/site";
 
 // A short, recognisable selection for the "trusted by" strip.
 const featuredClients = ["AVEVA", "Aparna", "Meghmani Organics", "Alkali Metals", "FTCCI", "Ocimum Labs", "Malladi", "Centre for Good Governance", "Sainor Laboratories", "Tyche Industries", "Auro Infra", "Credo Life Sciences"]
@@ -23,7 +25,10 @@ export default function Home() {
 
         <section className="clients" aria-label="Clients">
           <div className="wrap">
-            <p>Trusted by more than 100 companies and families, from pharma labs to infrastructure firms.</p>
+            <ul className="stats">
+              {stats.map((st) => <li key={st.label}><b>{st.value}</b><span>{st.label}</span></li>)}
+            </ul>
+            <p>Trusted by companies and families across India, from pharma labs to infrastructure firms.</p>
           </div>
           <div className="marquee" aria-label={`Clients include ${featuredClients.map((c) => c.name).join(", ")}`}>
             <ul aria-hidden="true">
@@ -37,6 +42,8 @@ export default function Home() {
           </div>
         </section>
 
+        <Recognition />
+
         <section className="section" id="holidays">
           <div className="wrap">
             <div className="section-head">
@@ -48,29 +55,25 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section night" id="corporate">
-          <div className="wrap ways">
-            <article className="way">
-              <div className="way-photo"><Image src="/scenes/aircraft.webp" alt="Business jet on the tarmac at dusk" fill sizes="(max-width: 900px) 100vw, 560px" /></div>
-              <h2>Corporate travel</h2>
-              <p>The travel desk your company doesn&apos;t need to hire.</p>
-              <ul>
-                <li>A dedicated travel manager for your team</li>
-                <li>Corporate fares, GST invoices and monthly reports</li>
-                <li>Business visas for audits, conferences and plant visits</li>
-                <li>Re-routing at 3 am when a flight is cancelled</li>
-              </ul>
-              <PlanButton className="btn gold" option="Corporate account">Open a corporate account</PlanButton>
-            </article>
-            <article className="way">
-              <div className="way-photo"><Image src="/scenes/vacation.webp" alt="Green islands in a blue sea" fill sizes="(max-width: 900px) 100vw, 560px" /></div>
-              <h2>Holidays</h2>
-              <p>Shaped around you, not a brochure.</p>
-              <ul>
-                {holidayPerks.slice(0, 4).map((h) => <li key={h}>{h}</li>)}
-              </ul>
-              <a className="btn ghost" href="#holidays">See holidays</a>
-            </article>
+        <section className="section night" id="expertise">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Four specialised divisions</h2>
+              <p>Each built around how our clients actually travel: companies, executives, institutions and families.</p>
+            </div>
+            <div className="divisions" id="corporate">
+              {divisions.map((d) => (
+                <article className="division" key={d.name}>
+                  <div className="division-photo"><Image src={d.photo} alt={d.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 280px" /></div>
+                  <div className="division-body">
+                    <h3>{d.name}</h3>
+                    <p>{d.line}</p>
+                    <ul>{d.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                    <PlanButton className="division-cta" option={d.cta}>Enquire</PlanButton>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -78,10 +81,13 @@ export default function Home() {
           <div className="wrap services">
             <div className="section-head">
               <h2>Everything else, handled</h2>
-              <p>From the first visa form to the last airport pickup. One team, one number to call.</p>
+              <p>Sixteen services under one roof. From the first visa form to the last airport pickup: one team, one number to call.</p>
             </div>
             <ul className="service-list">
               {services.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+            <ul className="why">
+              {whyAvila.map((w) => <li key={w.title}><h3>{w.title}</h3><p>{w.text}</p></li>)}
             </ul>
           </div>
         </section>
@@ -95,9 +101,17 @@ export default function Home() {
               </div>
             </div>
             <div className="founder-copy">
-              <h2>A name families and companies have trusted for 23 years</h2>
+              <h2>A name families and companies have trusted for over 25 years</h2>
               <p>{founder.bio}</p>
               <p className="sign"><b>{founder.name}</b>{founder.role}</p>
+              <ul className="crew" aria-label="The Avila team">
+                {crew.slice(0, 6).map((c) => (
+                  <li key={c.name}>
+                    <Image src={c.photo} alt="" width={56} height={56} />
+                    <span><b>{c.name}</b>{c.role}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
           <div className="wrap">
@@ -127,15 +141,28 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap footer-row">
-          <div>
-            <Image className="footer-logo" src="/brand/avila-logo.webp" alt="Avila International logo" width={132} height={119} />
-            <p>{contact.company}<br />IATA-accredited. Serving travellers across India and abroad.</p>
+          <div className="footer-brand">
+            <AnimatedLogo size={150} delay={0} />
+            <div>
+              <p className="footer-name">Avila International</p>
+              <p className="footer-tag">Delivering seamless travel. Building lasting partnerships.</p>
+              <p>{contact.company}. Serving travellers across India and abroad.</p>
+            </div>
           </div>
-          <div className="footer-links">
-            <a href="#holidays">Holidays</a>
-            <a href="#corporate">Corporate travel</a>
-            <a href="#services">Services</a>
-            <a href="#enquire">Contact</a>
+          <div className="footer-cols">
+            <div className="footer-links">
+              <a href="#awards">Awards</a>
+              <a href="#holidays">Holidays</a>
+              <a href="#expertise">Expertise</a>
+              <a href="#services">Services</a>
+              <a href="#about">About</a>
+              <a href="#enquire">Contact</a>
+            </div>
+            <div className="footer-contact">
+              <a href={contact.phoneHref}>{contact.phone}</a>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <span>IATA accredited · Amadeus · ETOA member 2026 · FTCCI Excellence Award 2026</span>
+            </div>
           </div>
         </div>
       </footer>

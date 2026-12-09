@@ -43,6 +43,16 @@ export default function Hero() {
 
       <div className="wrap hero-grid">
         <motion.div className="hero-copy" style={reduce ? undefined : { y: copyY, opacity: fade }}>
+          <motion.a
+            className="hero-award"
+            href="#awards"
+            initial={reduce ? false : { opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease, delay: 0.05 }}
+          >
+            <span className="hero-award-icon" aria-hidden="true">★</span>
+            <span><b>FTCCI Excellence Award 2026</b> Tourism Promotion &amp; Hospitality</span>
+          </motion.a>
           <h1 aria-label={lines.join(" ")}>
             {lines.map((line, i) => (
               <span className="line" key={line} aria-hidden="true">
@@ -62,17 +72,18 @@ export default function Hero() {
             transition={{ duration: 0.8, ease, delay: 0.5 }}
           >
             <p className="hero-lede">
-              Tailor-made holidays, corporate travel and visas, planned by a small senior team
-              with more than 23 years in travel. For travellers from every corner of India.
+              Corporate travel, luxury holidays, MICE and trade fair tours, planned by a team with
+              more than 25 years in global travel management. For travellers from every corner of India.
             </p>
             <div className="hero-ctas">
               <button type="button" className="btn gold" onClick={() => planTrip()}>Plan a trip</button>
               <a className="btn ghost" href="#holidays">See holidays</a>
             </div>
             <ul className="assurances">
-              <li>IATA-accredited agency</li>
-              <li>Visas handled in-house</li>
-              <li>A real person on call, 24/7</li>
+              <li>IATA accredited</li>
+              <li>Amadeus GDS partner</li>
+              <li>ETOA member 2026</li>
+              <li>24/7 travel assistance</li>
             </ul>
           </motion.div>
         </motion.div>
