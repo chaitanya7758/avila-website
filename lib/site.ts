@@ -156,23 +156,20 @@ export const stats = [
   { value: "24/7", label: "travel assistance" },
 ];
 
-// Accreditations and awards, from the credentials deck. Images in public/recognition/.
-// The awards section is a photo gallery: each item shows the image itself, with a short caption.
-export type RecognitionItem = { src: string; w: number; h: number; alt: string; title: string; note: string };
+// The award and accreditations, from the credentials deck. Photo in public/recognition/.
+export const award = {
+  photo: "/recognition/award-photo-1.webp",
+  alt: "Laxmi Angara holding the FTCCI Excellence Award 2026 trophy at the awards ceremony",
+  category: "Excellence in Tourism Promotion & Hospitality",
+  date: "9 June 2026",
+  summary: "Avila received the FTCCI Excellence Award 2026 from the Federation of Telangana Chambers of Commerce and Industry, an industry body founded in 1917, recognising our work in tourism promotion and hospitality.",
+};
 
-export const awardPhotos: RecognitionItem[] = [
-  { src: "/recognition/award-photo-1.webp", w: 656, h: 782, alt: "Laxmi Angara holding the FTCCI Excellence Award 2026 trophy at the ceremony", title: "FTCCI Excellence Award 2026", note: "Excellence in Tourism Promotion & Hospitality" },
-  { src: "/recognition/award-photo-2.webp", w: 660, h: 782, alt: "The Avila team with the FTCCI Excellence Award trophy and citation", title: "Receiving the award", note: "9 June 2026, from the Hon'ble Chief Minister of Telangana" },
-  { src: "/recognition/ftcci-award.webp", w: 1200, h: 1673, alt: "FTCCI Excellence Awards 2026 announcement: Avila Tours & Travels Pvt. Ltd. honoured for Excellence in Tourism Promotion & Hospitality", title: "Presented by FTCCI", note: "Federation of Telangana Chambers of Commerce and Industry" },
+export const credentials = [
+  { name: "IATA accredited", note: "Certified travel agent" },
+  { name: "Amadeus", note: "GDS partner since 2022" },
+  { name: "ETOA", note: "Member 2026" },
 ];
-
-export const certificates: RecognitionItem[] = [
-  { src: "/recognition/iata-certificate.webp", w: 1400, h: 990, alt: "IATA Certificate of Accreditation for Avila Tours and Travels Private Limited, 2026", title: "IATA accredited", note: "Certified travel agent, IATA code 14016531" },
-  { src: "/recognition/etoa-certificate.webp", w: 1100, h: 1555, alt: "ETOA certificate: Avila Tours and Travels Pvt Ltd is a member of ETOA 2026", title: "ETOA member 2026", note: "European Tourism Association" },
-  { src: "/recognition/amadeus-letter.webp", w: 1100, h: 1555, alt: "Letter from Amadeus India recommending Avila Tours and Travels for IATA accreditation", title: "Amadeus GDS partner", note: "Selling Platform user since 2022" },
-];
-
-
 
 export const holidayPerks = [
   "Home-style food wherever you go",
