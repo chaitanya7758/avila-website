@@ -1,13 +1,16 @@
 import Image from "next/image";
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import Nav from "@/components/Nav";
 import Tours from "@/components/Tours";
 import Postcards from "@/components/Postcards";
-import EnquiryForm from "@/components/EnquiryForm";
+import DepartureCard from "@/components/DepartureCard";
+import Enquire from "@/components/Enquire";
+import Footer from "@/components/Footer";
 import PlanButton from "@/components/PlanButton";
 import Recognition from "@/components/Recognition";
-import AnimatedLogo from "@/components/AnimatedLogo";
-import { clients, contact, divisions, founder, services, stats, whyAvila } from "@/lib/site";
+import { departures, featuredDepartures } from "@/lib/departures";
+import { clients, divisions, founder, services, stats, whyAvila } from "@/lib/site";
 
 // A short, recognisable selection for the "trusted by" strip.
 const featuredClients = ["AVEVA", "Aparna", "Meghmani Organics", "Alkali Metals", "FTCCI", "Ocimum Labs", "Malladi", "Centre for Good Governance", "Sainor Laboratories", "Tyche Industries", "Auro Infra", "Credo Life Sciences"]
@@ -42,7 +45,16 @@ export default function Home() {
           </div>
         </section>
 
-        <Recognition />
+        <section className="section sand" id="group-departures">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Group departures</h2>
+              <p>Fixed routes with a tour manager, 4-star hotels, meals and visas arranged. Read the full itinerary, then ask us for dates and price.</p>
+            </div>
+            <ul className="tours">{featuredDepartures.map((d) => <DepartureCard key={d.slug} d={d} />)}</ul>
+            <div className="more"><Link className="btn outline" href="/group-departures">See all {departures.length} group tours</Link></div>
+          </div>
+        </section>
 
         <section className="section" id="holidays">
           <div className="wrap">
@@ -52,6 +64,23 @@ export default function Home() {
             </div>
             <Tours />
             <p className="aside">Thinking of somewhere else? <PlanButton className="link">Tell us where</PlanButton> and we&apos;ll plan it.</p>
+          </div>
+        </section>
+
+        <Recognition />
+
+        <section className="section" id="services">
+          <div className="wrap services">
+            <div className="section-head">
+              <h2>Everything else, handled</h2>
+              <p>Sixteen services under one roof. From the first visa form to the last airport pickup: one team, one number to call.</p>
+            </div>
+            <ul className="service-list">
+              {services.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+            <ul className="why">
+              {whyAvila.map((w) => <li key={w.title}><h3>{w.title}</h3><p>{w.text}</p></li>)}
+            </ul>
           </div>
         </section>
 
@@ -77,21 +106,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="services">
-          <div className="wrap services">
-            <div className="section-head">
-              <h2>Everything else, handled</h2>
-              <p>Sixteen services under one roof. From the first visa form to the last airport pickup: one team, one number to call.</p>
-            </div>
-            <ul className="service-list">
-              {services.map((s) => <li key={s}>{s}</li>)}
-            </ul>
-            <ul className="why">
-              {whyAvila.map((w) => <li key={w.title}><h3>{w.title}</h3><p>{w.text}</p></li>)}
-            </ul>
-          </div>
-        </section>
-
         <section className="section sand" id="about">
           <div className="wrap founder">
             <div className="founder-media">
@@ -111,53 +125,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section enquire" id="enquire">
-          <div className="wrap enquire-grid">
-            <div>
-              <h2>Plan your next trip</h2>
-              <ol className="steps">
-                <li><b>Tell us the brief.</b> Where, when, who&apos;s travelling and the budget.</li>
-                <li><b>Get a plan within 24 hours.</b> A costed day-by-day itinerary, revised until it feels right.</li>
-                <li><b>Travel with back-up.</b> One named travel manager, on call until you&apos;re home.</li>
-              </ol>
-              <div className="direct">
-                <a href={contact.phoneHref}>{contact.phone}</a>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                <span>Open {contact.hours}</span>
-              </div>
-            </div>
-            <EnquiryForm />
-          </div>
-        </section>
+        <Enquire />
       </main>
 
-      <footer className="footer">
-        <div className="wrap footer-row">
-          <div className="footer-brand">
-            <AnimatedLogo size={150} delay={0} />
-            <div>
-              <p className="footer-name">Avila International</p>
-              <p className="footer-tag">Delivering seamless travel. Building lasting partnerships.</p>
-              <p>{contact.company}. Serving travellers across India and internationally.</p>
-            </div>
-          </div>
-          <div className="footer-cols">
-            <div className="footer-links">
-              <a href="#awards">Awards</a>
-              <a href="#holidays">Holidays</a>
-              <a href="#expertise">Expertise</a>
-              <a href="#services">Services</a>
-              <a href="#about">About</a>
-              <a href="#enquire">Contact</a>
-            </div>
-            <div className="footer-contact">
-              <a href={contact.phoneHref}>{contact.phone}</a>
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              <span>IATA accredited · Amadeus · ETOA member 2026 · FTCCI Excellence Award 2026</span>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
