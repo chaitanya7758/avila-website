@@ -74,7 +74,7 @@ const img = (slug: string) => `/departures/${slug}.webp`;
 export const departures: Departure[] = [
   {
     slug: "wonders-of-europe", name: "Wonders of Europe", region: "Europe", nights: 12, groupSize: 40,
-    photo: img("wonders-of-europe"), alt: "The Eiffel Tower above the Seine in Paris", position: "72% 50%",
+    photo: img("wonders-of-europe"), pdf: "/itineraries/avila-wonders-of-europe.pdf", alt: "The Eiffel Tower above the Seine in Paris", position: "72% 50%",
     summary: "Paris to Rome the classic way, through Amsterdam, the Black Forest, the Swiss Alps, Venice and Florence.",
     route: [{ place: "Paris", nights: 3 }, { place: "Amsterdam", nights: 1 }, { place: "Frankfurt", nights: 1 }, { place: "Zurich", nights: 3 }, { place: "Innsbruck", nights: 1 }, { place: "Vicenza", nights: 1 }, { place: "Arezzo", nights: 1 }, { place: "Rome", nights: 1 }],
     highlights: ["Eiffel Tower, 2nd level", "Louvre Museum entry", "Mt. Titlis Rotair and Cliff Walk", "Swarovski Crystal Worlds", "Venice gondola ride", "St. Peter's Basilica"],
@@ -83,7 +83,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "pure-veg-wonders-of-europe", name: "Pure Veg Wonders of Europe", region: "Europe", nights: 12, groupSize: 40,
-    photo: img("pure-veg-wonders-of-europe"), alt: "Zurich old town and the river Limmat in autumn",
+    photo: img("pure-veg-wonders-of-europe"), pdf: "/itineraries/avila-pure-veg-wonders-of-europe.pdf", alt: "Zurich old town and the river Limmat in autumn",
     summary: "The classic Paris to Rome route with pure vegetarian, Jain-friendly lunches and dinners every day.",
     route: [{ place: "Paris", nights: 3 }, { place: "Amsterdam", nights: 1 }, { place: "Frankfurt", nights: 1 }, { place: "Zurich", nights: 3 }, { place: "Innsbruck", nights: 1 }, { place: "Padova", nights: 1 }, { place: "Arezzo", nights: 1 }, { place: "Rome", nights: 1 }],
     highlights: ["Pure veg and Jain-friendly meals", "Eiffel Tower, 2nd level", "Mt. Titlis Rotair and Cliff Walk", "Swarovski Crystal Worlds", "Venice gondola ride", "St. Peter's Basilica"],
@@ -92,7 +92,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "grand-tour-of-europe", name: "Grand Tour of Europe", region: "Europe", nights: 15, groupSize: 40,
-    photo: img("grand-tour-of-europe"), alt: "Tower Bridge raised over the Thames in London", position: "62% 50%",
+    photo: img("grand-tour-of-europe"), pdf: "/itineraries/avila-grand-tour-of-europe.pdf", alt: "Tower Bridge raised over the Thames in London", position: "62% 50%",
     summary: "The full sweep from London to Rome in sixteen days, for travellers who want to see it all in one trip.",
     route: [{ place: "London", nights: 3 }, { place: "Paris", nights: 3 }, { place: "Amsterdam", nights: 1 }, { place: "Frankfurt", nights: 1 }, { place: "Zurich", nights: 3 }, { place: "Innsbruck", nights: 1 }, { place: "Vicenza", nights: 1 }, { place: "Arezzo", nights: 1 }, { place: "Rome", nights: 1 }],
     highlights: ["London Eye", "Lord's Cricket Ground", "Eiffel Tower, 2nd level", "Mt. Titlis Rotair and Cliff Walk", "Venice gondola ride", "St. Peter's Basilica"],
@@ -101,17 +101,16 @@ export const departures: Departure[] = [
   },
   {
     slug: "european-splendors", name: "European Splendors", region: "Europe", nights: 11, groupSize: 40,
-    photo: img("european-splendors"), alt: "Big Ben and the Houses of Parliament in London", position: "41% 50%",
+    photo: img("european-splendors"), pdf: "/itineraries/avila-european-splendors.pdf", alt: "Big Ben and the Houses of Parliament in London", position: "41% 50%",
     summary: "London, Paris, Amsterdam and the Swiss Alps in twelve days, with the Channel crossed by ferry.",
     route: [{ place: "London", nights: 3 }, { place: "Paris", nights: 3 }, { place: "Amsterdam", nights: 1 }, { place: "Frankfurt", nights: 1 }, { place: "Zurich", nights: 3 }],
     highlights: ["London Eye", "Madame Tussauds", "Lord's Cricket Ground", "Eiffel Tower, 2nd level", "Louvre Museum entry", "Mt. Titlis Rotair"],
-    // The source itinerary lists only the UK visa, although the route also needs a Schengen visa.
-    flights: "Return flights, into London and out of Zurich", meals: indianMeals(11, 10, 11), visa: "UK tourist visa, including visa fees. Ask us about the Schengen visa",
+    flights: "Return flights, into London and out of Zurich", meals: indianMeals(11, 10, 11), visa: "UK and Schengen tourist visas, including visa fees",
     days: [...londonDays, parisCity, parisLouvre, brussels, amsterdam, cologneRhine, titlis, interlaken("Zurich"), home("Zurich")],
   },
   {
     slug: "italy-swiss-paris-austria", name: "Italy, Swiss & Paris with Austria", region: "Europe", nights: 10, groupSize: 40,
-    photo: img("italy-swiss-paris-austria"), alt: "The Eiffel Tower seen from across the Seine", position: "50% 50%",
+    photo: img("italy-swiss-paris-austria"), pdf: "/itineraries/avila-italy-swiss-paris-austria.pdf", alt: "The Eiffel Tower seen from across the Seine", position: "50% 50%",
     summary: "Begin in Rome and end in Paris, with Venice, Innsbruck, the Swiss Alps and Lake Geneva between them.",
     route: [{ place: "Rome", nights: 2 }, { place: "Ferrara", nights: 1 }, { place: "Innsbruck", nights: 1 }, { place: "Zurich", nights: 2 }, { place: "Lausanne", nights: 1 }, { place: "Paris", nights: 3 }],
     highlights: ["St. Peter's Basilica", "Leaning Tower of Pisa", "Venice gondola ride", "Mt. Titlis Rotair", "Lake Geneva cruise", "Louvre Museum entry"],
@@ -128,7 +127,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "glimpses-of-europe", name: "Glimpses of Europe", region: "Europe", nights: 8, groupSize: 40,
-    photo: img("glimpses-of-europe"), alt: "Pink tulips in front of canal houses in Amsterdam", position: "68% 50%",
+    photo: img("glimpses-of-europe"), pdf: "/itineraries/avila-glimpses-of-europe.pdf", alt: "Pink tulips in front of canal houses in Amsterdam", position: "68% 50%",
     summary: "Five countries in nine days: Paris, Brussels, Amsterdam, the Black Forest and the Swiss Alps.",
     route: [{ place: "Paris", nights: 3 }, { place: "Amsterdam", nights: 1 }, { place: "Frankfurt", nights: 1 }, { place: "Zurich", nights: 3 }],
     highlights: ["Eiffel Tower, 2nd level", "Louvre Museum entry", "Keukenhof or Madurodam", "Amsterdam canal cruise", "Rhine Falls", "Mt. Titlis Rotair"],
@@ -138,7 +137,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "swiss-paris-magic", name: "Swiss Paris Magic", region: "Europe", nights: 6, groupSize: 40,
-    photo: img("swiss-paris-magic"), alt: "The Louvre and its glass pyramid at dusk", position: "76% 50%",
+    photo: img("swiss-paris-magic"), pdf: "/itineraries/avila-swiss-paris-magic.pdf", alt: "The Louvre and its glass pyramid at dusk", position: "76% 50%",
     summary: "A week that pairs the Swiss Alps and Lake Geneva with three nights in Paris.",
     route: [{ place: "Zurich", nights: 2 }, { place: "Lausanne", nights: 1 }, { place: "Paris", nights: 3 }],
     highlights: ["Mt. Titlis Rotair and Cliff Walk", "Lucerne old town", "Lake Geneva cruise", "Eiffel Tower, 2nd level", "Seine river cruise", "Louvre Museum entry"],
@@ -152,7 +151,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "wonders-of-australia", name: "Wonders of Australia", region: "Australia & New Zealand", nights: 9, groupSize: 40,
-    photo: img("wonders-of-australia"), alt: "Sydney Opera House and the harbour", position: "70% 50%",
+    photo: img("wonders-of-australia"), pdf: "/itineraries/avila-wonders-of-australia.pdf", alt: "Sydney Opera House and the harbour", position: "70% 50%",
     summary: "Melbourne, the Great Barrier Reef, the Gold Coast and Sydney in one ten-day trip.",
     route: [{ place: "Melbourne", nights: 3 }, { place: "Cairns", nights: 2 }, { place: "Gold Coast", nights: 2 }, { place: "Sydney", nights: 2 }],
     highlights: ["Great Ocean Road", "Phillip Island penguins", "Kuranda railway and Skyrail", "Green Island reef cruise", "Movie World and Sea World", "Blue Mountains"],
@@ -167,7 +166,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "glimpses-of-australia-cairns", name: "Glimpses of Australia with Cairns", region: "Australia & New Zealand", nights: 8, groupSize: 40,
-    photo: img("glimpses-of-australia-cairns"), alt: "A palm-fringed tropical beach in Queensland", position: "30% 50%",
+    photo: img("glimpses-of-australia-cairns"), pdf: "/itineraries/avila-glimpses-of-australia-cairns.pdf", alt: "A palm-fringed tropical beach in Queensland", position: "30% 50%",
     summary: "The Great Barrier Reef and the rainforest, between Melbourne and Sydney.",
     route: [{ place: "Melbourne", nights: 3 }, { place: "Cairns", nights: 2 }, { place: "Sydney", nights: 3 }],
     highlights: ["Great Ocean Road", "Phillip Island penguins", "Kuranda railway and Skyrail", "Green Island reef cruise", "Inside the Sydney Opera House", "Blue Mountains"],
@@ -180,7 +179,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "glimpses-of-australia-gold-coast", name: "Glimpses of Australia with Gold Coast", region: "Australia & New Zealand", nights: 8, groupSize: 40,
-    photo: img("glimpses-of-australia-gold-coast"), alt: "The Gold Coast skyline and beach at sunset", position: "24% 50%",
+    photo: img("glimpses-of-australia-gold-coast"), pdf: "/itineraries/avila-glimpses-of-australia-gold-coast.pdf", alt: "The Gold Coast skyline and beach at sunset", position: "24% 50%",
     summary: "Theme parks and beaches on the Gold Coast, between Melbourne and Sydney.",
     route: [{ place: "Melbourne", nights: 3 }, { place: "Gold Coast", nights: 2 }, { place: "Sydney", nights: 3 }],
     highlights: ["Great Ocean Road", "Phillip Island penguins", "Surfers Paradise", "Movie World and Sea World", "Inside the Sydney Opera House", "Blue Mountains"],
@@ -195,7 +194,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "magical-sydney-melbourne", name: "Magical Sydney and Melbourne", region: "Australia & New Zealand", nights: 7, groupSize: 40,
-    photo: img("magical-sydney-melbourne"), alt: "The Melbourne skyline reflected in a lake", position: "72% 50%",
+    photo: img("magical-sydney-melbourne"), pdf: "/itineraries/avila-magical-sydney-melbourne.pdf", alt: "The Melbourne skyline reflected in a lake", position: "72% 50%",
     summary: "An introduction to Australia's east coast, with a night in Canberra on the way.",
     route: [{ place: "Melbourne", nights: 3 }, { place: "Canberra", nights: 1 }, { place: "Sydney", nights: 3 }],
     highlights: ["Great Ocean Road", "Melbourne Cricket Ground", "Phillip Island penguins", "Parliament House, Canberra", "Inside the Sydney Opera House", "Blue Mountains"],
@@ -209,7 +208,7 @@ export const departures: Departure[] = [
   },
   {
     slug: "new-zealand-scenic-journey", name: "New Zealand, the Ultimate Scenic Journey", region: "Australia & New Zealand", nights: 10, groupSize: 30,
-    photo: img("new-zealand-scenic-journey"), alt: "Snow-capped mountains across a lake in New Zealand", position: "38% 50%",
+    photo: img("new-zealand-scenic-journey"), pdf: "/itineraries/avila-new-zealand-scenic-journey.pdf", alt: "Snow-capped mountains across a lake in New Zealand", position: "38% 50%",
     summary: "Both islands by coach, ferry and scenic train, from Auckland to Queenstown and Milford Sound.",
     route: [{ place: "Auckland", nights: 2 }, { place: "Rotorua", nights: 1 }, { place: "Wellington", nights: 1 }, { place: "Christchurch", nights: 2 }, { place: "Franz Josef", nights: 1 }, { place: "Queenstown", nights: 3 }],
     highlights: ["Waitomo Glowworm Caves", "Te Puia Māori evening", "Interislander ferry", "TranzAlpine scenic train", "Milford Sound cruise", "Skyline Gondola"],
