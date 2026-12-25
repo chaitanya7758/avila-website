@@ -132,8 +132,8 @@ export const departures: Departure[] = [
     route: [{ place: "Paris", nights: 3 }, { place: "Amsterdam", nights: 1 }, { place: "Frankfurt", nights: 1 }, { place: "Zurich", nights: 3 }],
     highlights: ["Eiffel Tower, 2nd level", "Louvre Museum entry", "Keukenhof or Madurodam", "Amsterdam canal cruise", "Rhine Falls", "Mt. Titlis Rotair"],
     flights: "Return flights, into Paris and out of Zurich", meals: indianMeals(8, 7, 8), visa: schengen,
-    // Days 6, 8 and 9 are blank in the source; filled from its own list of inclusions.
-    days: [parisArrival, parisCity, parisLouvre, brussels, amsterdam, cologneRhine, titlis, interlaken("Zurich"), home("Zurich")],
+    // Days 6, 8 and 9 are blank in the source; filled from the sister tours, as in the PDF.
+    days: [parisArrival, parisCity, parisLouvre, brussels, amsterdam, blackForest, titlis, interlaken("Zurich"), home("Zurich")],
   },
   {
     slug: "swiss-paris-magic", name: "Swiss Paris Magic", region: "Europe", nights: 6, groupSize: 40,
