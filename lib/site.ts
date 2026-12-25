@@ -5,6 +5,7 @@ export const contact = {
   phone: "+91 40 3517 7787",
   phoneHref: "tel:+914035177787",
   email: "info@avila.co.in",
+  whatsapp: "", // WhatsApp number with country code, digits only (e.g. 919800000000). Empty hides the button.
   hours: "10 am to 6 pm",
   company: "Avila Tours & Travels Pvt. Ltd.",
   headOffice: "Hyderabad", // not shown prominently: Avila serves travellers across India
@@ -18,10 +19,17 @@ export const heroSlides = [
   { name: "Tamil Nadu", note: "Temple towns and living traditions", photo: "/destinations/tamil-nadu.webp", alt: "A colourful carved temple tower in Tamil Nadu" },
 ];
 
-export const enquiryOptions = [
-  "Europe", "Bali", "Ladakh", "Kerala", "Dubai", "Turkey", "Singapore", "Vietnam",
-  "Sri Lanka", "Himachal", "Tamil Nadu", "Maharashtra", "Madhya Pradesh",
-  "Corporate account", "Somewhere else",
+export const whatsappHref = (text: string) =>
+  contact.whatsapp ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}` : "";
+
+// Header, phone menu and footer links, in page order.
+export const menu = [
+  { label: "Group tours", href: "/group-departures" },
+  { label: "Holidays", href: "/#holidays" },
+  { label: "Awards", href: "/#awards" },
+  { label: "Services", href: "/#services" },
+  { label: "Expertise", href: "/#expertise" },
+  { label: "About", href: "/#about" },
 ];
 
 export type Trip = {
@@ -117,28 +125,28 @@ export const divisions = [
     line: "Travel programmes that cut cost and keep executives moving, with support before, during and after every trip.",
     photo: "/scenes/aircraft.webp", alt: "Business jet on the tarmac at dusk",
     items: ["Corporate conferences", "Regional meetings", "Buyer-seller meets", "Annual offsites", "Team building", "Executive retreats"],
-    cta: "Corporate account",
+    cta: "Corporate travel account",
   },
   {
     name: "Luxury leisure",
     line: "Tailor-made domestic and international holidays. Unique, comfortable and unforgettable.",
     photo: "/scenes/vacation.webp", alt: "Green islands in a blue sea",
     items: ["Customised luxury holidays", "Family vacations", "Honeymoons", "Festival journeys", "Group tours", "Exclusive getaways"],
-    cta: "Somewhere else",
+    cta: "Tailor-made luxury holiday",
   },
   {
     name: "MICE",
     line: "Meetings, incentives, conferences and exhibitions, from venue and logistics to the last delegate home.",
     photo: "/scenes/main.webp", alt: "A waterfront city skyline under evening clouds",
     items: ["Meetings", "Incentive programmes", "Conferences", "Product launches", "Dealer meets", "Reward and recognition tours"],
-    cta: "Corporate account",
+    cta: "MICE and events",
   },
   {
     name: "Trade fairs & exhibitions",
     line: "Delegations to trade fairs in India and worldwide, so your team can focus on the business.",
     photo: "/founder/fira-barcelona.webp", alt: "Avila delegation at the Fira Barcelona trade fair",
     items: ["Flights", "Visa assistance", "Hotels near the venue", "Ground transport", "Exhibition registration", "Local assistance"],
-    cta: "Corporate account",
+    cta: "Trade fairs and exhibitions",
   },
 ];
 
